@@ -135,3 +135,53 @@ footer {
   color: #b9cde6;
   font-size: 0.9em;
 }
+
+/* Site-wide top bar */
+.sitebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px;
+  background-color: #061229;
+  border-bottom: 2px solid #4da3ff;
+  font-family: "Trebuchet MS", Helvetica, Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.sitebar .sitebar-name {
+  color: #ffffff;
+  font-weight: bold;
+  margin-right: auto;
+}
+
+.sitebar a {
+  color: #cfe3fa;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 6px 14px;
+  border-radius: 6px;
+}
+
+.sitebar a:hover {
+  background-color: #12315f;
+  color: #ffffff;
+}
+
+.sitebar a.active {
+  background-color: #4da3ff;
+  color: #061229;
+}
+
+body {
+  padding-top: 44px;
+}
+
+html {
+  scroll-padding-top: 56px;
+}
