@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Throw Challenge</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: #0a1f44; color: #f2f5fa; font-family: "Trebuchet MS", Helvetica, Arial, sans-serif; display: flex; flex-direction: column; align-items: center; }
+  .nav { width: 100%; background: #061229; padding: 12px 24px; }
+  .nav a { color: #8ec9ff; text-decoration: none; margin-right: 20px; font-weight: bold; }
+  h1 { margin: 24px 0 4px; }
+  .sub { color: #b9cde6; margin: 0 0 18px; text-align: center; padding: 0 16px; }
+  .panel { background: #12315f; border-radius: 12px; padding: 22px; width: min(560px, 94vw); text-align: center; }
+  .stats { display: flex; justify-content: space-around; margin-bottom: 14px; }
+  .stat b { display: block; font-size: 1.9em; color: #fff; }
+  .stat span { font-size: .8em; color: #b9cde6; text-transform: uppercase; letter-spacing: 1px; }
+  .hoop { height: 150px; position: relative; margin: 6px 0 14px; }
+  .rim { position: absolute; left: 50%; top: 40px; width: 90px; height: 10px; margin-left: -45px; background: #ff6a1a; border-radius: 6px; }
+  .backboard { position: absolute; left: 50%; top: 5px; width: 130px; height: 70px; margin-left: -65px; border: 4px solid #fff; border-radius: 4px; }
+  .ball { position: absolute; left: 50%; bottom: 0; width: 44px; height: 44px; margin-left: -22px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9a4d, #d9560b); border: 2px solid #7a2e05; transition: bottom .55s ease-out, transform .55s ease-out; }
+  .ball.make { bottom: 70px; transform: scale(.7); }
+  .ball.miss { bottom: 95px; transform: translateX(70px) scale(.7); }
+  .meter { position: relative; height: 34px; background: #061229; border-radius: 17px; overflow: hidden; margin: 10px 0 6px; }
+  .zone { position: absolute; top: 0; bottom: 0; background: rgba(77, 255, 140, .55); }
+  .marker { position: absolute; top: 0; bottom: 0; width: 6px; background: #fff; box-shadow: 0 0 8px #fff; }
+  button { background: #4da3ff; color: #061229; border: 0; font-size: 1.15em; font-weight: bold; padding: 13px 34px; border-radius: 8px; cursor: pointer; margin-top: 12px; }
+  button:hover { background: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  #msg { min-height: 1.6em; font-size: 1.15em; margin: 8px 0 0; }
+  .dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+  .dot { width: 18px; height: 18px; border-radius: 50%; background: #061229; border: 2px solid #4da3ff; }
+  .dot.hit { background: #3ddc84; border-color: #3ddc84; }
+  .dot.bad { background: #e5484d; border-color: #e5484d; }
+</style>
+</head>
+<body>
+
+<div class="nav"><a href="../scratch/byu-basketball.html">&larr; Back to BYU Basketball</a><a href="../index.html">Résumé</a></div>
+
+<h1>Free Throw Challenge</h1>
+<p class="sub">Press the button (or the spacebar) when the marker is in the green zone. Each make shrinks the zone and speeds up the marker. Ten shots.</p>
+
+<div class="panel">
+  <div class="stats">
+    <div class="stat"><b id="made">0</b><span>Made</span></div>
+    <div class="stat"><b id="streak">0</b><span>Streak</span></div>
+    <div class="stat"><b id="best">0</b><span>Best score</span></div>
+  </div>
+
+  <div class="hoop">
+    <div class="backboard"></div>
+    <div class="rim"></div>
+    <div class="ball" id="ball"></div>
+  </div>
+
+  <div class="meter" id="meter">
+    <div class="zone" id="zone"></div>
+    <div class="marker" id="marker"></div>
+  </div>
+
+  <div class="dots" id="dots"></div>
+  <p id="msg">Ready?</p>
+  <button id="shoot">Start</button>
+</div>
+
+<script>
+(function () {
+  var TOTAL = 10;
+  var meter = document.getElementById('meter');
+  var zone = document.getElementById('zone');
+  var marker = document.getElementById('marker');
+  var ball = document.getElementById('ball');
+  var btn = document.getElementById('shoot');
+  var msg = document.getElementById('msg');
+  var dotsEl = document.getElementById('dots');
+  var madeEl = document.getElementById('made');
+  var streakEl = document.getElementById('streak');
+  var bestEl = document.getElementById('best');
+
+  var pos = 0, dir = 1, speed = 0.9, zoneW = 22, zoneStart = 40;
+  var made = 0, streak = 0, shots = 0, running = false, raf = null, last = 0;
+  var best = 0;
+  try { best = parseInt(localStorage.getItem('ftBest') || '0', 10) || 0; } catch (e) {}
+  bestEl.textContent = best;
+
+  function buildDots() {
+    dotsEl.innerHTML = '';
+    for (var i = 0; i < TOTAL; i++) {
+      var d = document.createElement('div');
+      d.className = 'dot';
+      dotsEl.appendChild(d);
+    }
+  }
+
+  function placeZone() {
+    zoneStart = 8 + Math.random() * (84 - zoneW);
+    zone.style.left = zoneStart + '%';
+    zone.style.width = zoneW + '%';
+  }
+
+  function tick(t) {
+    if (!running) return;
+    var dt = last ? t - last : 16;
+    last = t;
+    pos += dir * speed * dt / 16;
+    if (pos >= 100) { pos = 100; dir = -1; }
+    if (pos <= 0) { pos = 0; dir = 1; }
+    marker.style.left = 'calc(' + pos + '% - 3px)';
+    raf = requestAnimationFrame(tick);
+  }
+
+  function startRound() {
+    placeZone();
+    pos = 0; dir = 1; last = 0; running = true;
+    ball.className = 'ball';
+    btn.textContent = 'Shoot!';
+    btn.disabled = false;
+    raf = requestAnimationFrame(tick);
+  }
+
+  function shoot() {
+    if (!running) return;
+    running = false;
+    cancelAnimationFrame(raf);
+    btn.disabled = true;
+    var hit = pos >= zoneStart && pos <= zoneStart + zoneW;
+    var dot = dotsEl.children[shots];
+    shots++;
+    if (hit) {
+      made++; streak++;
+      dot.className = 'dot hit';
+      ball.className = 'ball make';
+      msg.textContent = streak >= 3 ? 'Swish! ' + streak + ' in a row!' : 'Swish!';
+      zoneW = Math.max(7, zoneW - 2);
+      speed = Math.min(2.6, speed + 0.15);
+    } else {
+      streak = 0;
+      dot.className = 'dot bad';
+      ball.className = 'ball miss';
+      msg.textContent = 'Off the rim. Streak reset.';
+      zoneW = Math.min(22, zoneW + 2);
+    }
+    madeEl.textContent = made;
+    streakEl.textContent = streak;
+    if (shots >= TOTAL) { setTimeout(finish, 900); }
+    else { setTimeout(startRound, 900); }
+  }
+
+  function finish() {
+    var note = made === TOTAL ? 'Perfect! Pure shooter.' : made >= 8 ? 'Marriott Center ready.' : made >= 5 ? 'Solid. Keep practicing.' : 'Back to the gym.';
+    if (made > best) {
+      best = made;
+      try { localStorage.setItem('ftBest', String(best)); } catch (e) {}
+      bestEl.textContent = best;
+      note += ' New best!';
+    }
+    msg.textContent = 'Final: ' + made + '/' + TOTAL + '. ' + note;
+    btn.textContent = 'Play again';
+    btn.disabled = false;
+    btn.dataset.state = 'done';
+  }
+
+  function reset() {
+    made = 0; streak = 0; shots = 0; zoneW = 22; speed = 0.9;
+    madeEl.textContent = 0; streakEl.textContent = 0;
+    buildDots();
+    msg.textContent = '';
+    btn.dataset.state = '';
+    startRound();
+  }
+
+  btn.addEventListener('click', function () {
+    if (btn.dataset.state === 'done' || (!running && shots === 0 && btn.textContent === 'Start')) { reset(); }
+    else { shoot(); }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.code === 'Space') { e.preventDefault(); if (!btn.disabled) btn.click(); }
+  });
+
+  buildDots();
+  placeZone();
+})();
+</script>
+</body>
+</html>
