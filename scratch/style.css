@@ -172,12 +172,21 @@ a {
 }
 
 .viz-wrap {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1100px, calc(100vw - 32px));
+  box-sizing: border-box;
   background-color: #ffffff;
   border: 1px solid #dcd8cd;
   border-radius: 6px;
   padding: 8px;
   margin-top: 20px;
-  min-height: 300px;
+  overflow: hidden;
+}
+
+.viz-scale {
+  transform-origin: top left;
 }
 
 .button {
