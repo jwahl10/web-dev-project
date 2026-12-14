@@ -7,8 +7,12 @@
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; min-height: 100vh; background: #0a1f44; color: #f2f5fa; font-family: "Trebuchet MS", Helvetica, Arial, sans-serif; display: flex; flex-direction: column; align-items: center; }
-  .nav { width: 100%; background: #061229; padding: 12px 24px; }
-  .nav a { color: #8ec9ff; text-decoration: none; margin-right: 20px; font-weight: bold; }
+  .sitebar { position: fixed; top: 0; left: 0; right: 0; height: 44px; z-index: 2000; display: flex; align-items: center; gap: 6px; padding: 0 16px; background: #061229; border-bottom: 2px solid #4da3ff; }
+  .sitebar .sitebar-name { color: #fff; font-weight: bold; margin-right: auto; }
+  .sitebar a { color: #cfe3fa; text-decoration: none; font-weight: bold; padding: 6px 14px; border-radius: 6px; }
+  .sitebar a:hover { background: #12315f; color: #fff; }
+  .sitebar a.active { background: #4da3ff; color: #061229; }
+  body { padding-top: 44px; }
   h1 { margin: 24px 0 4px; }
   .sub { color: #b9cde6; margin: 0 0 18px; text-align: center; padding: 0 16px; }
   .panel { background: #12315f; border-radius: 12px; padding: 22px; width: min(560px, 94vw); text-align: center; }
@@ -36,7 +40,12 @@
 </head>
 <body>
 
-<div class="nav"><a href="../scratch/byu-basketball.html">&larr; Back to BYU Basketball</a><a href="../index.html">Résumé</a></div>
+<nav class="sitebar" aria-label="Site pages">
+  <span class="sitebar-name">Jake Wahlin</span>
+  <a href="free-throw.html" class="active">Game</a>
+  <a href="../scratch/byu-basketball.html">Scratch Page</a>
+  <a href="../index.html">Resume</a>
+</nav>
 
 <h1>Free Throw Challenge</h1>
 <p class="sub">Press the button (or the spacebar) when the marker is in the green zone. Each make shrinks the zone and speeds up the marker. Ten shots.</p>
