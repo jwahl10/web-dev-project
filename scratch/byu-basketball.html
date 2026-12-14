@@ -10,30 +10,43 @@
 
 <nav class="sitebar" aria-label="Site pages">
   <span class="sitebar-name">Jake Wahlin</span>
-  <a href="../app/free-throw.html">Game</a>
   <a href="byu-basketball.html" class="active">Scratch Page</a>
   <a href="../index.html">Resume</a>
+  <a href="../app/free-throw.html">Game</a>
 </nav>
 
-<div class="banner" id="top">
-  <h1>BYU Basketball</h1>
-  <p><a href="#video">Jump to the video</a> &middot; <a href="#stats">Jump to the data</a></p>
-</div>
-
-<div class="wrapper">
-
-  <div class="block">
-    <h2>BYU</h2>
-    <p>I grew up in Provo, and BYU basketball has always been part of life here. The Marriott Center on a big game night is as loud as any gym in the country, and the program has a history of big moments, from Jimmer Fredette's run in 2011 to the Cougars' 2020 home win over No. 2 Gonzaga. BYU joined the Big 12 in 2023, so the schedule is tougher and more exciting than ever.</p>
-    <img class="photo" src="images/Screenshot%202026-12-14%20at%2010.56.37AM.png" alt="Jake Wahlin, number 10 in a white BYU jersey, going up for a layup in the Marriott Center">
-    <p class="caption">Going up for the finish at the Marriott Center.</p>
-    <img src="images/court.svg" alt="Diagram of a basketball court with Cougars written at center">
-    <p class="caption">A court diagram I drew in SVG for this page.</p>
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1>BYU Basketball</h1>
+      <a class="pill" href="#video">Watch the highlight</a>
+      <a class="pill ghost" href="#stats">Explore the data</a>
+      <a class="pill ghost" href="../app/free-throw.html">Play the game</a>
+    </div>
+    <div class="hero-photo">
+      <img src="images/Screenshot%202026-12-14%20at%2010.56.37AM.png" alt="Jake Wahlin, number 10 in a white BYU jersey, going up for a layup in the Marriott Center">
+      <p class="caption">Going up for the finish at the Marriott Center</p>
+    </div>
   </div>
+</header>
 
-  <div class="block">
+<section class="band">
+  <div class="container split">
+    <div>
+      <h2>BYU</h2>
+      <p>I grew up in Provo, and BYU basketball has always been part of life here. The Marriott Center on a big game night is as loud as any gym in the country, and the program has a history of big moments, from Jimmer Fredette's run in 2011 to the Cougars' 2020 home win over No. 2 Gonzaga. BYU joined the Big 12 in 2023, so the schedule is tougher and more exciting than ever.</p>
+    </div>
+    <div>
+      <img src="images/court.svg" alt="Diagram of a basketball court with Cougars written at center">
+      <p class="caption">A court diagram I drew in SVG</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="container">
     <h2>What Makes a Great Game Night</h2>
-    <ol>
+    <ol class="steps">
       <li>Before the game
         <ul>
           <li>Get to the Marriott Center early</li>
@@ -57,17 +70,20 @@
       </li>
     </ol>
   </div>
+</section>
 
-  <div class="block" id="video">
-    <h2>Highlight: BYU Upsets No. 2 Gonzaga</h2>
+<section class="band" id="video">
+  <div class="container center">
+    <h2>BYU Upsets No. 2 Gonzaga</h2>
     <p>My favorite recent BYU moment is the 91&ndash;78 win over No. 2 Gonzaga on Senior Night, February 22, 2020.</p>
     <div class="video-wrap">
       <iframe src="https://www.youtube.com/embed/7OubDi_4euA" title="No. 2 Gonzaga vs. No. 23 BYU Basketball Highlights" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
-    <p><a href="#top">Back to top</a></p>
   </div>
+</section>
 
-  <div class="block" id="stats">
+<section class="band alt" id="stats">
+  <div class="container">
     <h2>Explore the Data</h2>
     <p>This interactive Tableau visualization looks at college basketball rivalry history. Click around and filter it.</p>
     <div class="viz-wrap">
@@ -78,19 +94,22 @@
         hide-tabs toolbar="bottom">
       </tableau-viz>
     </div>
-    <p class="caption">Visualization by Sam Epley on <a href="https://public.tableau.com/app/profile/sam.epley/viz/CollegeBasketballRivalryHistory/LandingPage" target="_blank" rel="noopener">Tableau Public</a>.</p>
+    <p class="caption">Visualization by Sam Epley on <a href="https://public.tableau.com/app/profile/sam.epley/viz/CollegeBasketballRivalryHistory/LandingPage" target="_blank" rel="noopener">Tableau Public</a></p>
   </div>
+</section>
 
-  <div class="block">
+<section class="band">
+  <div class="container center">
     <h2>Take a Break and Shoot</h2>
     <p>I built a small free throw game with AI. See if you can make all ten.</p>
-    <p><a class="app-link" href="../app/free-throw.html">Play Free Throw Challenge</a></p>
+    <a class="pill" href="../app/free-throw.html">Play Free Throw Challenge</a>
   </div>
-
-</div>
+</section>
 
 <footer>
-  <a href="../index.html">Back to my résumé</a> &middot; Jake Wahlin 2026
+  <a href="#top">Back to top</a>
+  <a href="../index.html">Resume</a>
+  <a href="../app/free-throw.html">Game</a>
 </footer>
 
 </body>
